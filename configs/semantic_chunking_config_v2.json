@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "chunking_schema_version": "1.0.0",
+  "milestone": "M03-C-FIX-01",
+  "algorithm_implementation_version": "1.1.0",
+  "identity_schema_version": "2.0.0",
+  "supersedes_configuration_id": "SEMANTIC_1000_200_V1",
+  "algorithm_status": "PROVIDER_INDEPENDENT_READY_REAL_EXECUTION_NOT_CONFIGURED",
+  "description": "Corrected M03-C-FIX-01 semantic chunking configuration for DocuMind AI. Enforces execution-fingerprint chunk identity binding (algorithm + provider/model), normal-range IEEE-754 numerical stability, 100% source whitespace coverage, and hardened provenance validation while keeping real corpus embedding execution disabled until M04 approval.",
+  "design_notes": [
+    "Replaces superseded V1 identity behavior without altering or overwriting historical configs/semantic_chunking_config.json or M03-C historical reports.",
+    "Semantic chunk IDs bind the combined semantic execution fingerprint (algorithm_configuration_sha256 + embedding_provider_fingerprint) so distinct providers/models/revisions/dimensions never collide.",
+    "Real corpus execution remains disabled (embedding_provider_status=NOT_CONFIGURED) until explicit M04 approval and provider fingerprinting."
+  ],
+  "configurations": [
+    {
+      "schema_version": "1.0.0",
+      "configuration_id": "SEMANTIC_1000_200_V2",
+      "strategy": "semantic",
+      "algorithm_implementation_version": "1.1.0",
+      "identity_schema_version": "2.0.0",
+      "maximum_chunk_size": 1000,
+      "preferred_minimum_chunk_size": 200,
+      "maximum_overlap": 200,
+      "overlap_policy": "complete_units_up_to_target",
+      "measurement_unit": "unicode_codepoints",
+      "cross_page_chunking": false,
+      "similarity_metric": "cosine_similarity",
+      "initial_similarity_threshold": 0.65,
+      "boundary_rule": "split_when_similarity_below_threshold",
+      "sentence_segmentation_policy": "deterministic_regex_v1",
+      "oversized_unit_fallback_policy": "recursive_min_level_sentence_boundary_v1",
+      "whitespace_handling_policy": "attach_or_preserve_100pct_coverage_v1",
+      "embedding_provider_status": "NOT_CONFIGURED",
+      "description": "Corrected provider-bound adjacent-sentence cosine-similarity semantic chunker capped at 1000 code points, soft-preferring >=200 code points, with complete-unit overlap up to 200 code points."
+    }
+  ]
+}

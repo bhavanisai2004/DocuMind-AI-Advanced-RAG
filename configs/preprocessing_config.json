@@ -1,0 +1,52 @@
+{
+  "preprocessing_config_version": "1.0.0",
+  "preprocessing_schema_version": "1.0.0",
+  "description": "Conservative, deterministic, evidence-preserving text preprocessing configuration for DocuMind AI (M02-C).",
+  "operation_order": [
+    "1_normalize_line_endings",
+    "2_unicode_normalization_nfc",
+    "3_explicit_latin_ligature_conversion",
+    "4_conservative_noise_and_explicit_pua_handling",
+    "5_replace_non_breaking_spaces",
+    "6_normalize_horizontal_whitespace",
+    "7_normalize_excessive_blank_lines",
+    "8_normalize_leading_trailing_whitespace"
+  ],
+  "unicode_normalization_form": "NFC",
+  "convert_latin_ligatures": true,
+  "latin_ligature_map": {
+    "\ufb00": "ff",
+    "\ufb01": "fi",
+    "\ufb02": "fl",
+    "\ufb03": "ffi",
+    "\ufb04": "ffl",
+    "\ufb05": "st",
+    "\ufb06": "st"
+  },
+  "replace_non_breaking_spaces": true,
+  "normalize_line_endings": true,
+  "normalize_horizontal_whitespace": true,
+  "collapse_tabs_to_single_space": true,
+  "preserve_line_indentation": true,
+  "trim_line_leading_whitespace": false,
+  "trim_line_trailing_whitespace": true,
+  "max_consecutive_blank_lines": 1,
+  "strip_page_leading_trailing_whitespace": true,
+  "pua_explicit_replacements": {
+    "\ue147": "",
+    "\ue14d": "",
+    "\ue5c5": "",
+    "\ue5cf": ""
+  },
+  "remove_all_pua_characters": false,
+  "control_char_explicit_replacements": {},
+  "remove_unexpected_control_characters": false,
+  "remove_zero_width_characters": false,
+  "remove_soft_hyphens": false,
+  "enable_aggressive_dehyphenation": false,
+  "remove_detected_headers_footers": false,
+  "remove_web_anchors": false,
+  "lowercase_text": false,
+  "stemming_or_lemmatization": false,
+  "large_text_reduction_warning_ratio": 0.15
+}

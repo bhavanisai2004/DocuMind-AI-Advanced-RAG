@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "chunking_schema_version": "1.0.0",
+  "chunking_config_version": "1.0.0",
+  "description": "Initial experimental, deterministic, boundary-aware recursive text chunking configuration for DocuMind AI (M03-B). Settings are experimental baselines and have not been tuned against retrieval benchmarks.",
+  "configurations": [
+    {
+      "configuration_id": "RECURSIVE_1000_200_V1",
+      "strategy": "recursive",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "overlap_policy": "complete_units_up_to_target",
+      "measurement_unit": "unicode_codepoints",
+      "cross_page_chunking": false,
+      "output_subdir": "recursive_1000_200",
+      "experimental_status": "initial_experimental_configuration_not_optimized",
+      "separator_hierarchy": [
+        {
+          "level": 1,
+          "name": "paragraph_boundary",
+          "pattern_type": "double_newline_runs",
+          "description": "Splits oversized spans at paragraph breaks (two or more consecutive newlines) while keeping separator whitespace attached to the left segment."
+        },
+        {
+          "level": 2,
+          "name": "line_boundary",
+          "pattern_type": "single_newline",
+          "description": "Splits remaining oversized segments at single newline line breaks while preserving newline characters."
+        },
+        {
+          "level": 3,
+          "name": "sentence_boundary",
+          "pattern_type": "heuristic_sentence_end",
+          "description": "Applies a deterministic regex-and-abbreviation heuristic at sentence-ending punctuation followed by whitespace; does not perform semantic or syntactic parsing."
+        },
+        {
+          "level": 4,
+          "name": "word_whitespace_boundary",
+          "pattern_type": "whitespace_run",
+          "description": "Splits remaining oversized text at contiguous whitespace runs so individual words remain unsplit when they fit chunk_size."
+        },
+        {
+          "level": 5,
+          "name": "character_fallback",
+          "pattern_type": "fixed_character_slice",
+          "description": "Final fallback slicing single oversized indivisible tokens into <= chunk_size Unicode code-point segments to guarantee bounded length and forward progress."
+        }
+      ],
+      "overlap_policy_notes": "Trailing overlap carries a contiguous suffix of complete recursive leaf units up to chunk_overlap (200 code points), capped cleanly whenever carrying an extra unit would exceed 200 chars or push the next required unit past chunk_size (1000). Actual overlap is therefore in [0, 200].",
+      "description": "Boundary-aware recursive chunker with max 1,000 Unicode code points per chunk and complete-unit overlap up to 200 code points, confined strictly within single physical PDF pages."
+    }
+  ]
+}

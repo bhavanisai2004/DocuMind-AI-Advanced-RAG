@@ -1,0 +1,81 @@
+{
+  "baseline_schema_version": "1.0.0",
+  "baseline_name": "documind_ai_10_pdf_benchmark_corpus",
+  "frozen_at": "2026-11-25T07:21:42.818209+00:00",
+  "source_manifest_schema_version": "1.0.0",
+  "corpus_directory": "data/raw",
+  "expected_document_count": 10,
+  "expected_total_size_bytes": 10781542,
+  "documents": [
+    {
+      "document_id": "doc_1706_03762v7_ef0e5369",
+      "filename": "1706.03762v7.pdf",
+      "relative_path": "data/raw/1706.03762v7.pdf",
+      "size_bytes": 2215244,
+      "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    {
+      "document_id": "doc_1901_04085v5_e6393724",
+      "filename": "1901.04085v5.pdf",
+      "relative_path": "data/raw/1901.04085v5.pdf",
+      "size_bytes": 179659,
+      "sha256": "b3f05b72d6d24b00761fb0a7363b6e7a10dac22b7f0abfaf4f5025bea7f8e22e"
+    },
+    {
+      "document_id": "doc_2005_11401v4_607a1497",
+      "filename": "2005.11401v4.pdf",
+      "relative_path": "data/raw/2005.11401v4.pdf",
+      "size_bytes": 885323,
+      "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233"
+    },
+    {
+      "document_id": "doc_2020_emnlp_main_550_c0ef8f14",
+      "filename": "2020.emnlp-main.550.pdf",
+      "relative_path": "data/raw/2020.emnlp-main.550.pdf",
+      "size_bytes": 403775,
+      "sha256": "2abfc7991519be2b8ce30215905516fdb593218b7bf59e50ece0d8a088a7c4d5"
+    },
+    {
+      "document_id": "doc_2024_eacl_demo_16_024b7ae0",
+      "filename": "2024.eacl-demo.16.pdf",
+      "relative_path": "data/raw/2024.eacl-demo.16.pdf",
+      "size_bytes": 377888,
+      "sha256": "e2038b8cff7574bf5302e1ceb6bfbac6d2471c352073b27f21460910936febce"
+    },
+    {
+      "document_id": "doc_2312_10997v5_c9c2a47f",
+      "filename": "2312.10997v5.pdf",
+      "relative_path": "data/raw/2312.10997v5.pdf",
+      "size_bytes": 1662567,
+      "sha256": "396a0fadeb4cd40f5c8ccc36b73a0815f6cb4d7f6bfa53b6c48c1f9aba7c7e02"
+    },
+    {
+      "document_id": "doc_cs224n_2019_notes01_wordvecs1_b003b31d",
+      "filename": "cs224n-2019-notes01-wordvecs1.pdf",
+      "relative_path": "data/raw/cs224n-2019-notes01-wordvecs1.pdf",
+      "size_bytes": 362472,
+      "sha256": "7cf21c136cb01b6099b46749e4ee41962a2d10321bc897423513407bd23a001b"
+    },
+    {
+      "document_id": "doc_d19_1410_bcc46116",
+      "filename": "D19-1410.pdf",
+      "relative_path": "data/raw/D19-1410.pdf",
+      "size_bytes": 570263,
+      "sha256": "e2703128039850ba7e098bfc6c7d9f3f3e75e6318815c5dd90af71085b1d384e"
+    },
+    {
+      "document_id": "doc_machine_learning_glossary_ml_fun_8bcc4bf0",
+      "filename": "Machine Learning Glossary_ ML Fundamentals  _  Google for Developers.pdf",
+      "relative_path": "data/raw/Machine Learning Glossary_ ML Fundamentals  _  Google for Developers.pdf",
+      "size_bytes": 3338072,
+      "sha256": "3900a732389ccf5336c57162a6b5bdfc4bf7b98173c8f7ef39671d31be7ff541"
+    },
+    {
+      "document_id": "doc_n19_1423_db5d97ad",
+      "filename": "N19-1423.pdf",
+      "relative_path": "data/raw/N19-1423.pdf",
+      "size_bytes": 786279,
+      "sha256": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+# Virtual environments
+/venv/
+/.venv/
+/env/
+/ENV/
+/.virtualenv/
+
+# Real environment files and credentials (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/secrets/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+/build/
+/dist/
+tests/_tmp_*/
+
+# Raw corpus, extracted text, and sensitive evaluation evidence
+/data/raw/
+/data/processed/
+/data/evaluation/
+
+# Local vector databases and index artifacts (keep app/vector_store/ tracked)
+/vector_store/
+/data/vector_store/
+/chroma_db/
+/qdrant_storage/
+*.faiss
+*.index
+*.sqlite3
+*.db
+
+# Internal development/workplace reports, logs, and stale baseline snapshots
+/reports/
+/experiments/
+/PROJECT_CONTEXT.md
+/docs/ENVIRONMENT_REPORT.md
+/docs/ARCHITECTURE.md
+/docs/DEVELOPMENT_ROADMAP.md
+
+# Downloaded model caches and local weights
+/.cache/
+/models/
+/huggingface/
+/.huggingface/
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+
+# Temporary files and OS artifacts
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Generated logs
+/logs/
+*.log

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "milestone": "M03-C",
+  "algorithm_status": "PROVIDER_INDEPENDENT_READY_REAL_EXECUTION_NOT_CONFIGURED",
+  "description": "Initial experimental semantic chunking configuration for DocuMind AI (M03-C). Defines provider-independent semantic boundary rules using adjacent sentence cosine similarity; actual embedding provider execution remains disabled until M04 approval.",
+  "design_notes": [
+    "Adjacent sentence cosine similarity (comparing e_i and e_{i+1}) is the initial M03-C semantic boundary algorithm.",
+    "initial_similarity_threshold (0.65) is a provisional experimental parameter, not an optimized benchmark constant.",
+    "preferred_minimum_chunk_size (200) is a soft preference, not a justification to drop source characters or exceed maximum_chunk_size (1000).",
+    "Actual embedding model identity, revision, dimensionality, and provider configuration must be recorded and fingerprinted before any real corpus execution in M04."
+  ],
+  "configurations": [
+    {
+      "schema_version": "1.0.0",
+      "configuration_id": "SEMANTIC_1000_200_V1",
+      "strategy": "semantic",
+      "maximum_chunk_size": 1000,
+      "preferred_minimum_chunk_size": 200,
+      "maximum_overlap": 200,
+      "overlap_policy": "complete_units_up_to_target",
+      "measurement_unit": "unicode_codepoints",
+      "cross_page_chunking": false,
+      "similarity_metric": "cosine_similarity",
+      "initial_similarity_threshold": 0.65,
+      "boundary_rule": "split_when_similarity_below_threshold",
+      "embedding_provider_status": "NOT_CONFIGURED",
+      "description": "Adjacent-sentence cosine-similarity semantic chunker capped at 1000 code points, soft-preferring >=200 code points, with boundary-aware complete-unit overlap up to 200 code points."
+    }
+  ]
+}

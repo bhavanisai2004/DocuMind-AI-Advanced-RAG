@@ -1,0 +1,29 @@
+{
+  "chunking_config_version": "1.0.0",
+  "chunking_schema_version": "1.0.0",
+  "description": "Initial experimental, deterministic, evidence-preserving fixed-size and overlapping chunking configurations for DocuMind AI (M03-A). These are unoptimized experimental configurations intended strictly for structural comparison and downstream RAG benchmarking.",
+  "configurations": [
+    {
+      "configuration_id": "FIXED_1000_0_V1",
+      "strategy": "fixed_size",
+      "chunk_size": 1000,
+      "chunk_overlap": 0,
+      "measurement_unit": "unicode_codepoints",
+      "cross_page_chunking": false,
+      "output_subdir": "fixed_1000_0",
+      "experimental_status": "initial_experimental_configuration_not_optimized",
+      "description": "Baseline experimental fixed-size chunking with 1,000 Unicode code points per chunk and zero overlap within individual physical PDF pages."
+    },
+    {
+      "configuration_id": "FIXED_1000_200_V1",
+      "strategy": "fixed_size_overlap",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "measurement_unit": "unicode_codepoints",
+      "cross_page_chunking": false,
+      "output_subdir": "fixed_1000_200",
+      "experimental_status": "initial_experimental_configuration_not_optimized",
+      "description": "Comparison experimental fixed-size chunking with 1,000 Unicode code points per chunk and 200 code points of trailing context overlap (step size 800) within individual physical PDF pages."
+    }
+  ]
+}
